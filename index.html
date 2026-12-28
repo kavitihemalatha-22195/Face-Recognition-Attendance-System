@@ -1,0 +1,135 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Face Recognition Attendance System</title>
+    <link rel="stylesheet" href="style.css">
+
+    <script defer src="https://cdn.jsdelivr.net/npm/face-api.js@0.22.2/build/common.min.js"></script>
+    <script defer src="script.js"></script>
+</head>
+<body>
+
+<header>
+    <h1>👤 Face Recognition Attendance</h1>
+    <p>Smart Attendance Management System</p>
+</header>
+
+<nav>
+    <a href="#home">Home</a>
+    <a href="#register">Register</a>
+    <a href="#attendance">Attendance</a>
+    <a href="#records">Records</a>
+</nav>
+
+<main class="container" id="home">
+
+    <section class="welcome">
+        <h2>Welcome to Smart Attendance</h2>
+        <p>Manage attendance with webcam-based face detection.</p>
+    </section>
+
+    <section class="camera-section">
+        <h2>📷 Camera Access</h2>
+
+        <div class="video-container">
+            <video id="video" autoplay muted playsinline></video>
+            <canvas id="overlay"></canvas>
+        </div>
+
+        <div class="buttons">
+            <button id="startCamera">Start Camera</button>
+            <button id="stopCamera" class="secondary">Stop Camera</button>
+        </div>
+
+        <p id="cameraStatus">Camera is not started.</p>
+        <p id="detectionStatus"></p>
+    </section>
+
+    <section class="register-section" id="register">
+        <h2>👤 Register Person</h2>
+
+        <input
+            type="text"
+            id="personName"
+            placeholder="Enter person's name"
+            maxlength="50"
+        >
+
+        <button id="registerBtn">Register Person</button>
+
+        <p id="registerMessage"></p>
+
+        <div id="registeredPeople">
+            <h3>Registered People</h3>
+            <ul id="peopleList"></ul>
+        </div>
+    </section>
+
+    <section class="attendance-section" id="attendance">
+        <h2>📅 Mark Attendance</h2>
+
+        <button id="markAttendanceBtn">
+            Mark Attendance
+        </button>
+
+        <p id="attendanceMessage"></p>
+    </section>
+
+    <section class="records-section" id="records">
+
+        <div class="records-header">
+            <h2>📊 Attendance Records</h2>
+            <button id="refreshBtn">Refresh</button>
+        </div>
+
+        <div class="stats">
+            <div class="stat-card">
+                <h3 id="totalPeople">0</h3>
+                <p>Registered People</p>
+            </div>
+
+            <div class="stat-card">
+                <h3 id="totalAttendance">0</h3>
+                <p>Total Attendance</p>
+            </div>
+        </div>
+
+        <input
+            type="text"
+            id="searchInput"
+            placeholder="Search by name..."
+        >
+
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Date</th>
+                        <th>Time</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+
+                <tbody id="attendanceTable"></tbody>
+            </table>
+        </div>
+
+        <button id="downloadBtn" class="download-btn">
+            Download CSV
+        </button>
+
+    </section>
+
+</main>
+
+<footer>
+    <p>Made with ❤️ using HTML, CSS & JavaScript</p>
+    <p>Smart Recognition, Better Attendance!</p>
+</footer>
+
+</body>
+</html>
